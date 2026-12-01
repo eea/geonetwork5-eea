@@ -42,7 +42,8 @@ RUN getent group www-data && delgroup www-data || echo "group www-data not found
     getent passwd jetty && deluser jetty || echo "user jetty not found" && \
     adduser -u 33 -G jetty -D jetty
 
-RUN apk add --no-cache openjdk21-jre-headless
+# Upgrade the base image packages to pick up the latest Alpine fixes.
+RUN apk upgrade --no-cache && apk add --no-cache openjdk21-jre-headless
 
 USER jetty:jetty
 
